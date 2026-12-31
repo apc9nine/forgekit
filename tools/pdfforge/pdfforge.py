@@ -33,9 +33,12 @@ except ImportError:  # pragma: no cover
     Image = None
 
 try:
-    import fitz  # PyMuPDF, used for true page rendering in pdf2img
+    import pymupdf as fitz  # PyMuPDF (2.x+), used for true page rendering in pdf2img
 except ImportError:  # pragma: no cover
-    fitz = None
+    try:
+        import fitz  # PyMuPDF 1.x
+    except ImportError:
+        fitz = None
 
 APP_NAME = "PDFForge"
 VERSION = "1.0.0"
