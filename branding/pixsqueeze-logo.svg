@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PixSqueeze">
+  <defs>
+    <linearGradient id="pxViolet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#1E293B"/>
+  <!-- image frame -->
+  <rect x="140" y="140" width="232" height="180" rx="20" fill="none" stroke="url(#pxViolet)" stroke-width="20"/>
+  <circle cx="206" cy="206" r="18" fill="url(#pxViolet)"/>
+  <path d="M140 284 l76 -70 60 54 46 -42 50 58 z" fill="url(#pxViolet)"/>
+  <!-- compress arrows -->
+  <path d="M196 372 v40 M180 396 l16 -16 l16 16" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M316 372 v40 M300 396 l16 -16 l16 16" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

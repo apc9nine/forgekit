@@ -1,0 +1,1 @@
+# TidyFold has zero runtime dependencies — pure Python standard library.
