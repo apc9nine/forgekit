@@ -1,0 +1,38 @@
+name: publish-pypi
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # Skips cleanly until the PYPI_API_TOKEN secret is configured.
+    if: ${{ secrets.PYPI_API_TOKEN != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tooling
+        run: pip install build
+
+      - name: Build distributions
+        run: |
+          python -m build tools/pdfforge --outdir dist
+          python -m build tools/tidyfold --outdir dist
+          python -m build tools/pixsqueeze --outdir dist
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
