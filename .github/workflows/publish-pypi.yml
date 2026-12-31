@@ -12,8 +12,6 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    # Skips cleanly until the PYPI_API_TOKEN secret is configured.
-    if: ${{ secrets.PYPI_API_TOKEN != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,6 +31,7 @@ jobs:
           python -m build tools/pixsqueeze --outdir dist
 
       - name: Publish to PyPI
+        if: ${{ secrets.PYPI_API_TOKEN != '' }}
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/
