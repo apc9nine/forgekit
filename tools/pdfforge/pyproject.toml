@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgekit-pdfforge"
+version = "1.0.0"
+description = "Merge, split, compress, encrypt, and convert PDFs locally from the command line."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "ForgeKit" }]
+keywords = [
+  "pdf", "merge pdf", "split pdf", "compress pdf", "pdf to image",
+  "image to pdf", "encrypt pdf", "rotate pdf", "extract pdf text",
+  "cli", "tool", "utility", "productivity",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.9"
+dependencies = [
+  "pypdf>=4.0",
+  "Pillow>=10.0",
+  "PyMuPDF>=1.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/apc9nine/forgekit"
+Repository = "https://github.com/apc9nine/forgekit"
+"Bug Tracker" = "https://github.com/apc9nine/forgekit/issues"
+Documentation = "https://github.com/apc9nine/forgekit/tree/main/tools/pdfforge"
+
+[project.scripts]
+pdfforge = "pdfforge:main"
+
+[tool.setuptools]
+py-modules = ["pdfforge"]

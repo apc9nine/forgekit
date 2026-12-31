@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForgeKit — Free local tools: merge PDFs, organize files, compress images</title>
+<meta name="description" content="ForgeKit ships three free, private, open-source desktop tools: PDFForge (merge, split, compress PDFs), TidyFold (organize, rename, dedupe files), and PixSqueeze (batch resize, compress, convert images). No uploads, no accounts, 100% local.">
+<meta name="keywords" content="merge pdf, compress pdf, split pdf, pdf to image, organize downloads folder, bulk rename files, find duplicate files, compress images, resize image batch, webp to png, remove exif">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ForgeKit — Free local tools that just work">
+<meta property="og:description" content="PDFForge, TidyFold, and PixSqueeze. Merge PDFs, organize files, and compress images — privately, on your own machine.">
+<meta property="og:url" content="https://forgekit.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ForgeKit",
+  "url": "https://forgekit.dev/",
+  "slogan": "Tools that just work."
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PDFForge","applicationCategory":"UtilityApplication","operatingSystem":"Windows, macOS, Linux","description":"Merge, split, compress, encrypt, and convert PDFs locally from the command line.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TidyFold","applicationCategory":"UtilityApplication","operatingSystem":"Windows, macOS, Linux","description":"Organize, bulk-rename, deduplicate, and clean folders with zero dependencies.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PixSqueeze","applicationCategory":"UtilityApplication","operatingSystem":"Windows, macOS, Linux","description":"Batch resize, compress, convert, watermark, and strip metadata from images locally.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  :root{
+    --slate:#1E293B; --slate-2:#0F172A; --paper:#F8FAFC; --muted:#94A3B8;
+    --orange:#FF5A1F; --orange-2:#FF8A50; --teal:#0EA5A5; --teal-2:#2DD4BF;
+    --violet:#7C3AED; --violet-2:#A78BFA; --border:#334155;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--slate-2);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem}
+  .brand svg{width:34px;height:34px}
+  nav a{margin-left:22px;color:var(--muted);font-weight:600}
+  nav a:hover{color:var(--paper)}
+  .hero{padding:80px 0 60px;text-align:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}
+  .hero h1 span{background:linear-gradient(90deg,var(--orange-2),var(--teal-2),var(--violet-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.2rem;max-width:640px;margin:0 auto 32px}
+  .btn{display:inline-block;padding:14px 28px;border-radius:12px;font-weight:700;margin:6px}
+  .btn-primary{background:var(--orange);color:#fff}
+  .btn-primary:hover{background:var(--orange-2)}
+  .btn-ghost{border:1px solid var(--border);color:var(--paper)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px 0 60px}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--slate);border:1px solid var(--border);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+  .card svg{width:56px;height:56px}
+  .card h3{font-size:1.4rem}
+  .card .tag{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .card ul{list-style:none;color:var(--muted);font-size:.95rem;margin-bottom:6px}
+  .card ul li{padding:3px 0}
+  .card ul li::before{content:"✓ ";font-weight:800}
+  .card .cmd{background:var(--slate-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:nowrap}
+  .t-pdf .tag,.t-pdf ul li::before{color:var(--orange-2)}
+  .t-tidy .tag,.t-tidy ul li::before{color:var(--teal-2)}
+  .t-pix .tag,.t-pix ul li::before{color:var(--violet-2)}
+  section.pitch{padding:60px 0;border-top:1px solid var(--border)}
+  .pitch h2{font-size:1.9rem;margin-bottom:26px;text-align:center}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:860px){.grid3{grid-template-columns:1fr}}
+  .grid3 .item{text-align:center;padding:20px}
+  .grid3 h4{font-size:1.15rem;margin:12px 0 8px}
+  .grid3 p{color:var(--muted);font-size:.95rem}
+  .faq{padding:60px 0}
+  .faq h2{font-size:1.9rem;margin-bottom:26px;text-align:center}
+  .faq details{background:var(--slate);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+  .faq details p{margin-top:10px;color:var(--muted)}
+  .faq code{background:var(--slate-2);padding:2px 6px;border-radius:6px;font-size:.9em}
+  footer{padding:40px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:.9rem}
+  footer a{color:var(--paper);font-weight:600}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+    <div class="brand">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1E293B" stroke="#334155" stroke-width="6"/><path d="M256 96 L394.6 176 L394.6 336 L256 416 L117.4 336 L117.4 176 Z" fill="url(#o)"/><defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A50"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient></defs><text x="256" y="308" font-family="Segoe UI, Arial" font-size="156" font-weight="800" fill="#fff" text-anchor="middle">F</text></svg>
+      ForgeKit
+    </div>
+    <nav>
+      <a href="#tools">Tools</a>
+      <a href="#why">Why</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/apc9nine/forgekit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Tools that <span>just work.</span></h1>
+    <p>Three free, open-source utilities that do the file tasks you keep searching for — merge PDFs, organize folders, and compress images — privately, on your own machine.</p>
+    <a class="btn btn-primary" href="https://github.com/apc9nine/forgekit/releases">Download for Windows</a>
+    <a class="btn btn-ghost" href="https://github.com/apc9nine/forgekit">View source</a>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap cards">
+
+    <div class="card t-pdf">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A50"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#p)"/><path d="M172 104 h112 l52 52 v252 h-164 z" fill="#fff"/><path d="M284 104 l52 52 h-52 z" fill="#FFD9C2"/><rect x="204" y="220" width="104" height="12" rx="6" fill="#1E293B"/><rect x="204" y="252" width="104" height="12" rx="6" fill="#1E293B" opacity=".7"/><rect x="204" y="284" width="72" height="12" rx="6" fill="#1E293B" opacity=".4"/><text x="256" y="196" font-family="Segoe UI, Arial" font-size="44" font-weight="800" fill="#1E293B" text-anchor="middle">PDF</text></svg>
+      <div class="tag">PDF toolbox</div>
+      <h3>PDFForge</h3>
+      <ul>
+        <li>Merge &amp; split PDFs</li>
+        <li>Compress large files</li>
+        <li>Images ↔ PDF</li>
+        <li>Encrypt, rotate, extract text</li>
+      </ul>
+      <div class="cmd">pip install forgekit-pdfforge</div>
+      <a class="btn btn-ghost" href="https://github.com/apc9nine/forgekit/tree/main/tools/pdfforge">Docs →</a>
+    </div>
+
+    <div class="card t-tidy">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#0EA5A5"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#1E293B"/><path d="M120 176 c0-16 13-28 28-28 h76 l28 28 h140 c16 0 28 12 28 28 v132 c0 16-12 28-28 28 H148 c-16 0-28-12-28-28 z" fill="url(#t)"/><path d="M216 272 l32 32 l64-64" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="tag">File organizer</div>
+      <h3>TidyFold</h3>
+      <ul>
+        <li>Sort messy folders</li>
+        <li>Bulk rename with patterns</li>
+        <li>Find &amp; remove duplicates</li>
+        <li>Clean empty folders</li>
+      </ul>
+      <div class="cmd">pip install forgekit-tidyfold</div>
+      <a class="btn btn-ghost" href="https://github.com/apc9nine/forgekit/tree/main/tools/tidyfold">Docs →</a>
+    </div>
+
+    <div class="card t-pix">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#1E293B"/><rect x="140" y="140" width="232" height="180" rx="20" fill="none" stroke="url(#v)" stroke-width="20"/><circle cx="206" cy="206" r="18" fill="url(#v)"/><path d="M140 284 l76 -70 60 54 46 -42 50 58 z" fill="url(#v)"/><path d="M196 372 v40 M180 396 l16 -16 l16 16" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M316 372 v40 M300 396 l16 -16 l16 16" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="tag">Image processor</div>
+      <h3>PixSqueeze</h3>
+      <ul>
+        <li>Batch resize &amp; compress</li>
+        <li>Convert png/jpg/webp/avif</li>
+        <li>Remove EXIF metadata</li>
+        <li>Watermark &amp; contact sheets</li>
+      </ul>
+      <div class="cmd">pip install forgekit-pixsqueeze</div>
+      <a class="btn btn-ghost" href="https://github.com/apc9nine/forgekit/tree/main/tools/pixsqueeze">Docs →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="pitch" id="why">
+  <div class="wrap">
+    <h2>Why ForgeKit</h2>
+    <div class="grid3">
+      <div class="item">
+        <h4>🔒 Private by design</h4>
+        <p>Everything runs on your machine. No uploads, no accounts, no telemetry. Your files stay yours.</p>
+      </div>
+      <div class="item">
+        <h4>⚡ Instant results</h4>
+        <p>One command or a double-click. No sign-up wall, no "processing" spinner, no watermarks.</p>
+      </div>
+      <div class="item">
+        <h4>🆓 Free &amp; open source</h4>
+        <p>MIT licensed. Read the code, build it yourself, or grab the pre-compiled Windows exe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Frequently asked</h2>
+    <details>
+      <summary>How do I merge PDF files on Windows?</summary>
+      <p>Install PDFForge, then run <code>pdfforge merge a.pdf b.pdf -o merged.pdf</code>. Or download the Windows exe and double-click it for an interactive menu.</p>
+    </details>
+    <details>
+      <summary>How do I compress a PDF to make it smaller?</summary>
+      <p><code>pdfforge compress big.pdf -o small.pdf</code>. It downsamples embedded images — works offline, nothing is uploaded.</p>
+    </details>
+    <details>
+      <summary>How do I organize my Downloads folder automatically?</summary>
+      <p><code>tidyfold organize ~/Downloads</code> sorts files into Images, Documents, Audio, Video, and more. Add <code>--dry-run</code> to preview first.</p>
+    </details>
+    <details>
+      <summary>How do I find and delete duplicate files?</summary>
+      <p><code>tidyfold dedupe ./folder --action move</code> finds byte-identical files by content hash and moves the extras to a <code>_duplicates</code> folder.</p>
+    </details>
+    <details>
+      <summary>How do I batch resize or compress images?</summary>
+      <p><code>pixsqueeze resize ./photos -o ./web --width 1080</code> or <code>pixsqueeze compress ./photos -o ./small -q 70</code>. Recurses into subfolders with <code>-r</code>.</p>
+    </details>
+    <details>
+      <summary>Is my data safe?</summary>
+      <p>Yes. All three tools are 100% local — your documents, files, and photos never leave your computer. There is no server and no account.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>ForgeKit — Tools that just work. <a href="https://github.com/apc9nine/forgekit">GitHub</a> · <a href="https://github.com/apc9nine/forgekit/blob/main/LICENSE">MIT License</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

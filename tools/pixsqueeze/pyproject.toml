@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgekit-pixsqueeze"
+version = "1.0.0"
+description = "Batch resize, compress, convert, watermark, and strip metadata from images — locally."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "ForgeKit" }]
+keywords = [
+  "compress images", "resize images", "batch resize", "convert images",
+  "webp to png", "png to jpg", "remove exif", "watermark photos",
+  "contact sheet", "cli", "tool", "utility", "productivity",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.9"
+dependencies = ["Pillow>=10.0"]
+
+[project.urls]
+Homepage = "https://github.com/apc9nine/forgekit"
+Repository = "https://github.com/apc9nine/forgekit"
+"Bug Tracker" = "https://github.com/apc9nine/forgekit/issues"
+Documentation = "https://github.com/apc9nine/forgekit/tree/main/tools/pixsqueeze"
+
+[project.scripts]
+pixsqueeze = "pixsqueeze:main"
+
+[tool.setuptools]
+py-modules = ["pixsqueeze"]

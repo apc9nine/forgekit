@@ -29,6 +29,19 @@ Each tool also has an interactive menu — just double-click the compiled `.exe`
 
 ---
 
+## Install via pip
+
+```bash
+pip install forgekit-pdfforge forgekit-tidyfold forgekit-pixsqueeze
+pdfforge merge a.pdf b.pdf -o combined.pdf
+tidyfold organize ~/Downloads --dry-run
+pixsqueeze resize ./photos --width 1080
+```
+
+See [docs/PUBLISH_PYPI.md](docs/PUBLISH_PYPI.md) to publish the packages
+yourself. Landing page: `site/index.html` (single self-contained file — drop it
+on GitHub Pages, Netlify, Vercel, or any static host).
+
 ## Windows .exe builds
 
 Pre-built binaries are published in **Releases**. To build your own:
